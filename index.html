@@ -237,4 +237,243 @@ document.querySelectorAll("main section").forEach(function(s){io.observe(s)});
 <script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'global'}};</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
 </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FOSS Cell Technical Team Induction</title>
+<meta name="claude:search" content="A readable guide to the FOSS Cell technical team induction tasks. It lists the instructions, the mandatory Linux task, six domains (web, app, AI/ML, hardware, documentation, design) with every task, what to build and what to submit, plus the wildcard entry and one combined submission form. Also known as a club recruitment task list.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#000;--ink:#fff;--mute:#d4d4d7;--line:#3d3e43;--acc:#fa8860;--hi:#fa8860;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "JetBrains Mono",monospace}
+h1,h2,h3,h4{font-family:"JetBrains Mono",monospace;line-height:1.2;margin:0}
+a{color:#fff}
+mark{background:#fa8860;color:#000;padding:0 4px;border-radius:3px;font-weight:700}
+strong{font-weight:600}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:44px;max-width:1100px;margin:0 auto;padding:24px 20px 90px}
+nav{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:14px;background:#27282c;padding:16px 12px;border-radius:6px}
+nav b{font:700 20px "JetBrains Mono",monospace;margin-bottom:10px}
+nav a{padding:6px 10px;border-left:3px solid var(--line);text-decoration:none;color:#fff}
+nav a:hover,nav a.on{color:var(--ink);border-color:var(--hi)}
+nav button{margin-top:12px;font:inherit;font-size:15px;background:none;border:1px solid var(--line);color:var(--mute);padding:6px 10px;border-radius:6px;cursor:pointer}
+.hero{padding:30px 0 10px}
+.hero h1{font-size:clamp(32px,5.5vw,54px);letter-spacing:-.02em;max-width:14ch}
+.hero p{max-width:58ch;color:var(--mute);font-size:20px}
+section{margin-top:64px}
+section>h2{font-size:34px;padding-bottom:12px;border-bottom:3px solid var(--ink)}
+.lead{margin:16px 0;max-width:68ch}
+.term{background:#27282c;color:#fff;border-radius:8px;padding:14px 18px;font:15px/1.8 ui-monospace,Menlo,monospace;overflow-x:auto;margin:20px 0}
+.term i{color:#fa8860;font-style:normal}
+.ins{margin:20px 0 0;padding-left:30px;max-width:70ch;font-size:17px}
+.ins li{margin:0 0 20px;padding-left:8px}
+.ins li::marker{font:700 20px "JetBrains Mono",monospace;color:var(--acc)}
+.ins b{font-family:"JetBrains Mono",monospace;font-size:18px;display:block}
+.pickh{margin-top:34px;font-size:24px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.pick a{padding:9px 18px;border:2px solid var(--ink);border-radius:99px;color:var(--ink);text-decoration:none;font:600 16px "JetBrains Mono",monospace}
+.pick a:hover{background:#fa8860;border-color:#fa8860;color:#000}
+.note{border-left:5px solid var(--hi);padding:4px 16px;margin:20px 0;max-width:70ch}
+.note p{margin:6px 0}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:22px 0 10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;list-style:none;font:700 24px "JetBrains Mono",monospace}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"\2212";width:20px;color:var(--acc)}
+details:not([open])>summary::before{content:"+"}
+summary:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.tag{font:600 14px "JetBrains Mono",monospace;padding:2px 12px;border-radius:99px;border:2px solid}
+.tag.Easy{color:#1f8a5a}.tag.Medium{color:#b87d00}.tag.Hard{color:#d0453b}
+.body{padding:0 0 26px 34px;max-width:72ch}
+.body h4{margin:20px 0 6px;font-size:18px;color:var(--acc)}
+.body ul{margin:6px 0;padding-left:22px}
+.body li{margin:8px 0}
+.body li::marker{color:var(--acc)}
+.warn{margin:14px 0 0;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:18px}
+.two h3{font-size:22px;margin-bottom:6px}
+.two ul{padding-left:22px;margin:6px 0}
+.two li{margin:8px 0}
+.btn{display:inline-block;background:#fa8860;color:#000;font:700 19px "JetBrains Mono",monospace;padding:14px 26px;border-radius:8px;text-decoration:none;margin-top:16px}
+.btn:hover{filter:brightness(1.07)}
+footer{margin-top:60px;color:var(--mute);font-size:15px}
+@media(max-width:820px){body{font-size:15px}.wrap{grid-template-columns:1fr;gap:10px}nav{position:static;flex-direction:row;flex-wrap:wrap;gap:6px}nav b{width:100%}nav a{border:1px solid var(--line);border-radius:99px;padding:4px 12px}.body{padding-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav" aria-label="Sections"><b>FOSS Cell</b></nav>
+<main>
+<header class="hero">
+<h1>Technical team induction tasks</h1>
+<p>Pick a domain, build something real, and submit it. Clean execution and clear understanding matter more than doing everything.</p>
+</header>
+
+<section id="rules">
+<h2>Instructions: read these first</h2>
+<ol class="ins">
+<li><b>Common task (mandatory)</b>Every applicant must complete <mark>Task 0</mark> to build baseline familiarity with Linux before diving into domain work.</li>
+<li><b>Domain tasks</b>Tasks are divided into six domains: Web Development, App Development, AI/ML, Hardware (Digital/Analog), Documentation and Design.<br>You are free to attempt tasks from multiple domains. Clean execution and clear understanding matter more than doing everything.</li>
+<li><b>Open-source tools preferred</b>Use Free and Open Source Software wherever possible, for example Linux, VSCodium, Logisim, QUCS-S, KiCad, Inkscape, GIMP, Penpot, LibreOffice, Python and GNU Octave.</li>
+<li><b>AI usage policy</b>You can use AI tools to help write code or debug, provided you understand what your project does and can explain your approach during the interview.</li>
+<li><b>Submission</b>Submission instructions are listed under each domain with their requirements.<br>Make sure <mark>every link and file you submit is public</mark> so the reviewers can access it.<br><mark>Submit all your domains together in one submission</mark> at the end of this page, not separately.</li>
+<li><b>Wildcard entry (optional)</b>Already contributed to open source? Tell us about it. A wildcard entry boosts your chances of selection, but it <mark>does not replace the tasks</mark>: you still need to complete Task 0 and at least one domain task. See the Wildcard section below.</li>
+</ol>
+<h3 class="pickh">Done reading? Choose a domain</h3>
+<p class="pick"><a href="#task0">Task 0 (everyone)</a><a href="#web">Web Development</a><a href="#app">App Development</a><a href="#ai">AI/ML</a><a href="#hw">Hardware</a><a href="#docs">Documentation</a><a href="#design">Design</a></p>
+</section>
+
+<section id="task0">
+<h2>Task 0: Linux setup (mandatory)</h2>
+<p class="lead">Install any GNU/Linux distribution on your PC if you haven't already.</p>
+<p class="lead">Install and run neofetch or fastfetch in your terminal, then save a screenshot of it.</p>
+<div class="term"><i>$</i> fastfetch<br><i>$</i> # take a screenshot and include it in your submission</div>
+<p class="lead">Bonus points if your system is riced.</p>
+</section>
+
+<div id="domains"></div>
+
+<section id="wildcard">
+<h2>Wildcard entry (optional)</h2>
+<p class="lead">Already contributed to open source? A wildcard entry boosts your chances of selection. It does not replace Task 0 or at least one domain task.</p>
+<div class="two">
+<div><h3>What counts as a contribution</h3><ul>
+<li>A <strong>pull request</strong> to any open-source project (merged, or closed after someone improved on yours)</li>
+<li>A <strong>bug report, feature request or code review</strong> that helped a project</li>
+<li><strong>Documentation fixes, translations</strong>, or a design or logo made for a project</li>
+<li>Helping run an open-source community, such as a <strong>Linux user group</strong> or local meetup</li></ul></div>
+<div><h3>What to submit</h3><ul>
+<li>Public links to your contributions (pull requests, issues, commits or a repository)</li>
+<li>A short note of about 5 lines: what you worked on, what exactly you did, and what you learned</li>
+<li>Be ready to walk us through it in the interview</li></ul></div>
+</div>
+</section>
+
+<section id="submit">
+<h2>Submit everything together</h2>
+<p class="lead">Make <mark>one submission</mark> for all your work: Task 0, every domain task you attempted, and your wildcard entry if you have one.</p>
+<p class="lead">Keep all your public links ready before you open the form.</p>
+<a class="btn" href="https://opnform.com/forms/fosscell-technical-team-induction-submission-xgc7ce" target="_blank" rel="noopener">Open submission form</a>
+<footer>One form, one submission. Do not submit domain by domain.</footer>
+</section>
+</main>
+</div>
+<script>
+// markup: **bold**, ==highlight==
+var D=[
+{id:"web",n:"Web Development",t:[
+["Task 1: Personal portfolio or club info page","Easy",
+["Build a **clean, responsive** webpage using HTML, CSS and vanilla JavaScript (or any framework you like).","Introduce yourself and your favourite open-source software."],
+["Host your website on **GitHub Pages** or any other provider","**OR** upload a cloud link containing the HTML, CSS and JS files"]],
+["Task 2: QR ticket generator","Medium",
+["Build a web app with any frontend + backend stack (React, Node, Flask, FastAPI, SQLite...).","Students enter their event details and the app generates a downloadable QR pass.","The QR can be scanned on a protected page that only security can open (password or similar).","That page reveals the student's details so security can verify them."],
+["Host your website on GitHub Pages or any other provider","**OR** a cloud link containing the HTML, CSS and JS files, plus the backend code and a README explaining how to run it"]],
+["Task 3: Self-hosted URL shortener and click tracker","Medium",
+["Create a local web app that turns long URLs into short aliases.","Support link expiration.","Display basic click stats: total clicks, timestamps, browser/OS."],
+["Link to a git repository (GitHub, GitLab, etc.) with a README explaining how to run the program","Bonus points for hosting it and putting the access link in the README"]],
+["Task 4: Cravebox vending machine website","Hard",
+["==Only try this if Tasks 1 to 3 feel too easy.==","All our hostels use **Cravebox** vending machines, which run the proprietary **Vendekin** software.","Each machine's data can be fetched without authentication from a public endpoint at **vendek.in**.","The machine id is shown at the top of each machine's screen. Example: MBH2 is 124020.","**Reverse engineer the API** and use the data to list a machine's items on your website, updated every few minutes.","Hint: the easy path is to run a Chromium-devtools spoofing BLE.","HUGE bonus if you make it fully client-side using their API."],
+["Git repo with a README explaining the architecture and the flow of data in the website","If you used an agent, add a markdown file with context for agents to understand the repo","Add detailed instructions to run the website, and host it if possible"],
+"https://github.com/SarangT123/cravebox-reverse-engineering/blob/main/cravebox-findings.md|Cravebox API reverse-engineering notes (starting point on GitHub)"]]},
+
+{id:"app",n:"App Development",t:[
+["Task 1: Hello FOSS app","Easy",
+["Build a simple mobile app (Android preferred) with **Flutter, Kotlin, React Native** or any framework.","The home screen shows your name and your favourite open-source project, with a button that opens the project's website.","Add a light/dark theme toggle that remembers its setting after the app is closed."],
+["Screenshots of the app on an emulator or real phone","A debug or signed APK (or equivalent build for your platform)","Git repo with a README on how to build and run it, and a cloud link to the APK"]],
+["Task 2: Offline-first notes app","Medium",
+["Build a notes app that works fully without internet.","Users can create, edit, delete and search notes, and pin important ones.","Store notes in a local database (SQLite, Room, Drift, Isar or similar). They must survive an app restart.","Add export of all notes to one Markdown or JSON file, and import them back."],
+["Working app with create, edit, delete, search and pin","Export and import of notes","A README explaining why you chose your database and what the schema looks like","Git repo with a README on how to run the app, and a cloud link to the APK"]],
+["Task 3: Event check-in app","Medium",
+["Our club events use QR passes. Build the app volunteers use at the door.","Scan a QR code with the phone camera, show the student's details and mark them checked in.","A pass already used must be rejected with a clear warning.","Keep a list of everyone checked in so far with the time.","Define your own QR format (JSON is fine, with fields like name, roll number and a unique pass id), document it in the README and generate a few test QR codes."],
+["Scanner screen and student details screen","Checked-in list with timestamps and a duplicate-scan warning","A ==screen recording under 2 minutes== showing a scan, a duplicate scan and the list","Git repo with README, the APK link and the recording link"]],
+["Task 4: Cravebox companion app","Hard",
+["Only try this if Tasks 1 to 3 feel too easy.","All our hostels use Cravebox vending machines, and each machine's data comes from a public endpoint. You must reverse engineer the API yourself.","The student enters their hostel machine's id (example: MBH2 is 124020) and sees what is in stock, with price and quantity.","They get a notification when a favourite item is restocked.","**Requirements:** stock list refreshes every few minutes without freezing the UI; favourites saved on the device; a background check sends a local notification on restock; if the network or API fails, show the last saved data with a clear message instead of crashing.","Bonus: a home screen widget showing your favourite items and their stock."],
+["Git repo with a README explaining the architecture and data flow of the app","A cloud link to the APK","If you used an agent, add a markdown file with context for agents"],
+"https://github.com/SarangT123/cravebox-reverse-engineering/blob/main/cravebox-findings.md|Cravebox API reverse-engineering notes (starting point on GitHub)"]]},
+
+{id:"ai",n:"AI/ML",t:[
+["Task 1: Local LLMs","Easy",
+["Run a local LLM on your PC using a tool like **Ollama**.","Go to ollama.com and follow the install instructions.","In your terminal run: <code>ollama run &lt;model name&gt;</code>","Pick a model for your hardware: 8 GB+ VRAM: Gemma 12B; 4 GB+ VRAM: Gemma 2B; under 4 GB: Qwen 3.5 0.8B or Gemma 3 1B."],
+["An image of the model's response to this prompt: <code>make a function in python to recursively find the n'th prime number</code>","The answer need not be correct"]],
+["Task 2: Placement prediction (EDA)","Medium",
+["Do exploratory data analysis on the placement dataset and find how package relates to the other columns.","The data is linear: $\\text{Package} = C + W_1 \\times \\text{CGPA} + W_2 \\times \\text{Extracurriculars} + b_{\\text{branch}}$","Using EDA or any AI algorithm:","1. Find which factor contributed most to a student getting placed","2. Find the possible values of $W_1$ and $W_2$","3. Plot CGPA vs Package. What kind of relationship do you see?","4. Calculate $C$ and $b_{\\text{branch}}$","5. Build a model that predicts whether a student will be placed"],
+["Submit the code and the calculations in one of these forms:","A Python notebook with the calculations explained in markdown","**OR** a PDF writeup explaining the calculations, with the files","**OR** a GitHub/GitLab repo with code and a README explaining the calculations"],
+"https://pastebin.com/m5GGj9nj|Placement dataset (Pastebin)"],
+["Task 3: MNIST classifier","Medium",
+["Make a handwritten digit classifier pipeline on the MNIST dataset with any AI library (your own autograd is fine too).","You may use libraries to parse the data, such as python-mnist.","Include a way to enter a digit, preferably an intuitive UI."],
+["A simple classifier with a UI to enter digits","A README explaining your architecture","A link to the GitHub/GitLab repo"],
+"https://www.kaggle.com/datasets/hojjatk/mnist-dataset|MNIST dataset (Kaggle)"],
+["Task 4: Your own neural network library","Hard",
+["Using ==only NumPy and Matplotlib== (no PyTorch, TensorFlow or Keras), build a small neural network library from scratch and use it on 3 problems.","**1. Library.** Write your own Layer base class and Sequential container. Every part needs its own forward and backward.","Layers: Dense (Xavier/He init), Dropout. Activations: ReLU, Tanh, Sigmoid, Softmax. Losses: MSE, Binary Cross-Entropy, Categorical Cross-Entropy (numerically stable).","Bonus: optimizers SGD (with momentum) and Adam with L2 weight decay; a fit() with mini-batches; save_weights / load_weights.","**2. Gradient check.** Write a numerical gradient checker and verify every layer and loss (relative error under $10^{-6}$).","**3. Experiments** (use np.random.seed(0)):","Regression: sine wave, 200 points, x from $-\\pi$ to $\\pi$, 80/20 train/test. Train 2000+ epochs, print loss every 100. Plot loss vs epoch and true vs predicted on test. Report test MSE.","Binary classification: noisy two-moons (generate yourself, 500+ points). Plot the decision boundary, report test accuracy.","Multi-class: 3-class spiral with softmax output. Plot decision regions, report test accuracy.","**4. Ablation.** On one dataset compare SGD vs Adam, ReLU vs Tanh, and learning rates too low, good and too high. Plot on the same axes.","**Questions (2 to 3 lines each):**","a. Explain your library design. How does backward flow through Sequential, and what does each layer store during forward?","b. Why is softmax + cross-entropy computed in a stable way, and how does their combined gradient simplify?","c. What happens if the learning rate is too high or too low? Use your ablation plots.","d. Does the sine network still fit for x from $-2\\pi$ to $2\\pi$ if trained only on $-\\pi$ to $\\pi$? Why or why not?"],
+["A GitHub/GitLab repo with a mynn/ package, a tests/ folder with the gradient checks, and one notebook with code, plots and answers (seed 0)","A README with a usage example (build, fit, predict) in under 15 lines"]]]},
+
+{id:"hw",n:"Hardware (Digital/Analog)",note:"<p>You can attempt <mark>digital only, analog only, or both</mark> from each section.</p><p>This section tests how familiar you are with <strong>open-source simulation software and hardware</strong>. Everything is solvable with Year 1 and Year 2 ECE/EEE knowledge. Tasks 1 and 2 need only basic RC and DCS (digital circuits and systems).</p>",t:[
+["Task 1: Audio low-pass filter or 4-bit adder","Easy",
+["Intended for first years. Do the analog part, the digital part, or both.","**Analog: audio low-pass filter.** Design an RC filter with about $1\\,\\mathrm{kHz}$ cutoff.","**Digital: 4-bit adder.** Build a 4-bit ripple-carry adder from basic gates."],
+["**Analog:** component values, your calculation (explained), schematic, and a simulated frequency response showing the $-3\\,\\mathrm{dB}$ point in Qucs, KiCad or any FOSS SPICE simulator. Also include simulation screenshots at the minimum and maximum settings.","**Digital:** a working simulation in Logisim Evolution or another open-source simulator with ==at least 5 test additions, including one that overflows==, and an explanation of the logic"]],
+["Task 2: Simple ALU (digital)","Medium",
+["Build a 4-bit ALU supporting ADD, SUB, AND, OR and XOR, selected by control lines.","Include a zero flag."],
+["A working simulation (Verilog or Logisim schematics)","A test table"]],
+["Task 3: Function generator (analog)","Medium",
+["Build a circuit that generates a square wave, then a triangle wave from it.","For example: a 555 timer or multivibrator plus an op-amp integrator, or a relaxation oscillator."],
+["Calculations","Schematic","Simulation in QUCS-S, Ngspice or any FOSS simulator, with relevant plots"]],
+["Task 4: Tiny neural network accelerator or audio amplifier","Hard",
+["We want to see your approach and thoughts on how open models can be made cheaper for the public with specialised hardware.","**Digital: tiny neural network hardware accelerator.** Design a miniature accelerator for one neuron layer: $y = \\mathrm{ReLU}(Wx)$.","Input $x$: 3 values, 4-bit unsigned.","Weights $W$: $2 \\times 3$ matrix, signed 3-bit ($-4$ to $3$), given in a file.","Output: the 2 ReLU outputs and a 1-bit class (which output is larger).","Build the multipliers from gates and adders, ==without the <code>*</code> operator== (gate level).","**Analog: audio amplifier.** A very simple analog audio amplifier to drive a $4\\,\\Omega$ speaker, $5\\,\\mathrm{W}$ max, $2.5\\,\\mathrm{W}$ nominal. Denoising circuitry is optional."],
+["**Digital:** calculations (bit widths and one worked example); schematic or Verilog/Logisim; a simulation ==matching a Python model on at least 10 test vectors, including negative sums==","**Digital bonus:** write about how hardcoding LLMs onto hardware can increase token throughput, and the pros and cons","**Analog:** schematic; QUCS-S simulation showing input and output plots, power, and frequency response; the .sch simulation files; calculations"]]],
+sub:"Submit a GitHub repo link with all the necessary files, or a drive link with all the files."},
+
+{id:"docs",n:"Documentation",note:"<p>We look at <mark>clarity, correctness and structure</mark>. Write in Markdown or LibreOffice Writer and use your own screenshots.</p><p><strong>Test your instructions on a clean setup</strong> (a virtual machine or fresh user account is fine). If you used AI, make sure you have actually followed every step you wrote and can explain it in the interview.</p>",t:[
+["Task 1: Beginner's install guide","Easy",
+["Pick a FOSS tool (Git, Docker, VSCodium, Neovim, KiCad or any other).","Write a step-by-step guide to installing and using it for the first time, aimed at a first-year student on any Linux distro.","Keep it ==800 to 1200 words==, with commands, screenshots, and a Common problems section listing ==at least 3 problems you actually ran into== and how you fixed them."],
+["The guide as a .md or PDF file in a git repo or a cloud link"]],
+["Task 2: Fix a README","Medium",
+["Find an open-source repo on GitHub or GitLab with a missing or poor README (one of your own projects also works).","Write a new README covering: what the project does, how to install it, how to use it with an example, how it is organised, how to contribute, and the license.","Bonus: open a pull request with your README to the original project."],
+["Link to the original repository","Your README as a markdown file","The pull request link, if you made one"]],
+["Task 3: Explainer article","Medium",
+["Write a ==1200 to 1500 word== article explaining one technical idea to a beginner. Examples: how git stores history, what happens when you type a URL in the browser, how a package manager resolves dependencies, how a transistor works as a switch.","Include ==at least 2 diagrams you made yourself== (Inkscape, draw.io, Excalidraw or Mermaid).","List your sources at the end."],
+["Link to the published article (GitHub Pages, dev.to, Hashnode or any provider) **OR** a PDF in a cloud link"]],
+["Task 4: Documentation website","Hard",
+["Only try this if Tasks 1 to 3 feel too easy.","Build a docs site for a project using MkDocs, Docusaurus, Sphinx or similar. The project can be your own, including the repo from Task 2.","At least ==8 pages== organised into: Getting started, Tutorials (with one complete end-to-end tutorial), How-to guides, Reference, FAQ.","Working search and navigation, deployed automatically on every push (for example GitHub Pages with GitHub Actions).","Add a CONTRIBUTING.md explaining how to add or fix a page, and a short style guide covering tone, headings and how code blocks are written.","Bonus: versioned docs or a second language."],
+["Git repo with a README explaining how to build the site locally","The link to the hosted site"]]]},
+
+{id:"design",n:"Design",note:"<p>Pick the tasks you would most like to work on. You do <mark>not</mark> need to attempt all of them. <strong>Clear thinking and consistency</strong> matter more than flashy effects.</p><p>Use any tool (Figma, Penpot, Inkscape, Photoshop, Canva...). Export final work as <mark>PNG, PDF or a public link</mark> and include the <mark>source files</mark>. Share a drive folder or git repo.</p>",t:[
+["Task 1: Event poster","",
+["Design a poster for a FOSS Cell event of your choice (Linux install fest, Git workshop, hackathon).","It must have the event name, date, time, venue, a short tagline and a QR code or link for registration.","Make an A3 print version and a square version for Instagram."],
+["Source files (.fig, .svg, .psd, .xcf or similar)","PNG exports of both sizes","3 to 4 lines explaining why you chose your colours and fonts"]],
+["Task 2: Logo pack","",
+["Design a logo for FOSS Cell, or an imaginary open-source project.","It must be fully vector, in any vector tool (Illustrator, Figma, Inkscape...).","Create three versions: full colour, single colour (black), and a small icon still readable at $32 \\times 32$ px."],
+["SVG files of all three versions","PNG previews on a light and a dark background","A short note (about 5 lines) on the idea behind the logo"]],
+["Task 3: Redesign your OS logo","",
+["Pick the Linux distribution you use and redesign its logo.","Keep enough of the original idea that people can still recognise it, but give it a fresh look: a new shape, a new colour palette, or a simpler modern mark.","Fully vector, and readable when shrunk to a small icon."],
+["The new logo as a vector file (SVG or your tool's source file)","A before and after image with the original next to yours","A mockup of your logo in use (wallpaper, boot splash or sticker)","A short note (about 5 lines) on what you kept, what you changed and why"]],
+["Task 4: Mobile app UI","",
+["Design the screens for a mobile app. Ideas: an offline notes app, an event check-in app that scans QR passes, or an app showing what is in stock in a hostel vending machine.","Make ==at least 5 screens==, including one empty state and one error state.","Use components for repeated elements (buttons, cards, navigation bar). Keep colours, fonts and spacing consistent.","Link the screens into a clickable prototype."],
+["A design file with all the screens and a working prototype","A style page inside the file listing your colour palette, fonts and spacing","A public link to the design file that reviewers can view without logging in"]],
+["Task 5: Redesign the FOSS Cell website","",
+["Design a new landing page for FOSS Cell for desktop and mobile with sections: hero, about, domains, upcoming events, team and join us.","First build a small design system: colour tokens, type scale, spacing rules, buttons, cards and form fields, in light and dark mode.","Prototype the main interactions: the navigation menu, button states and the join form.","Body text contrast must be at least $4.5:1$ and you must show the check.","Write a ==case study of 300 to 500 words== on who the users are, what you decided and why.","Bonus: build the page in HTML and CSS and host it."],
+["Public link to the design file","The case study as a PDF or markdown file","The hosted link, if you did the bonus"]]]}
+];
+function f(s){return s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/==(.+?)==/g,"<mark>$1</mark>")}
+function ul(a){return "<ul>"+a.map(function(x){return "<li>"+f(x)+"</li>"}).join("")+"</ul>"}
+var nav=document.getElementById("nav"),box=document.getElementById("domains");
+var links=[["rules","Instructions"],["task0","Task 0"]];
+D.forEach(function(d){links.push([d.id,d.n])});links.push(["wildcard","Wildcard"],["submit","Submit"]);
+nav.innerHTML+=links.map(function(l){return '<a href="#'+l[0]+'">'+l[1]+'</a>'}).join("");
+box.innerHTML=D.map(function(d,i){
+ var h='<section id="'+d.id+'"><h2>'+(i+1)+'. '+d.n+'</h2>';
+ if(d.note)h+='<div class="note">'+d.note+'</div>';
+ d.t.forEach(function(t){
+  h+='<details open><summary>'+t[0]+(t[1]?' <span class="tag '+t[1]+'">'+t[1]+'</span>':'')+'</summary><div class="body"><h4>What to do</h4>'+ul(t[2])+'<h4>What to submit</h4>'+ul(t[3])+(t[4]?'<p><a href="'+t[4].split("|")[0]+'" target="_blank" rel="noopener">'+t[4].split("|")[1]+'</a></p>':'')+'</div></details>';
+ });
+ if(d.sub)h+='<p class="warn">'+d.sub+'</p>';
+ return h+'</section>';
+}).join("");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){nav.querySelectorAll("a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}})},{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll("main section").forEach(function(s){io.observe(s)});
+</script>
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body>
 </html>
