@@ -137,7 +137,7 @@ var D=[
 ["Task 4: Cravebox vending machine website","Hard",
 ["==Only try this if Tasks 1 to 3 feel too easy.==","All our hostels use **Cravebox** vending machines, which run the proprietary **Vendekin** software.","Each machine's data can be fetched without authentication from a public endpoint at **vendek.in**.","The machine id is shown at the top of each machine's screen. Example: MBH2 is 124020.","**Reverse engineer the API** and use the data to list a machine's items on your website, updated every few minutes.","Hint: the easy path is to run a Chromium-devtools spoofing BLE.","HUGE bonus if you make it fully client-side using their API."],
 ["Git repo with a README explaining the architecture and the flow of data in the website","If you used an agent, add a markdown file with context for agents to understand the repo","Add detailed instructions to run the website, and host it if possible"],
-"https://github.com/SarangT123/cravebox-reverse-engineering/blob/main/cravebox-findings.md"]]},
+"https://github.com/SarangT123/cravebox-reverse-engineering/blob/main/cravebox-findings.md|Cravebox API reverse-engineering notes (starting point on GitHub)"]]},
 
 {id:"app",n:"App Development",t:[
 ["Task 1: Hello FOSS app","Easy",
@@ -152,7 +152,7 @@ var D=[
 ["Task 4: Cravebox companion app","Hard",
 ["Only try this if Tasks 1 to 3 feel too easy.","All our hostels use Cravebox vending machines, and each machine's data comes from a public endpoint. You must reverse engineer the API yourself.","The student enters their hostel machine's id (example: MBH2 is 124020) and sees what is in stock, with price and quantity.","They get a notification when a favourite item is restocked.","**Requirements:** stock list refreshes every few minutes without freezing the UI; favourites saved on the device; a background check sends a local notification on restock; if the network or API fails, show the last saved data with a clear message instead of crashing.","Bonus: a home screen widget showing your favourite items and their stock."],
 ["Git repo with a README explaining the architecture and data flow of the app","A cloud link to the APK","If you used an agent, add a markdown file with context for agents"],
-"https://github.com/SarangT123/cravebox-reverse-engineering/blob/main/cravebox-findings.md"]]},
+"https://github.com/SarangT123/cravebox-reverse-engineering/blob/main/cravebox-findings.md|Cravebox API reverse-engineering notes (starting point on GitHub)"]]},
 
 {id:"ai",n:"AI/ML",t:[
 ["Task 1: Local LLMs","Easy",
@@ -161,11 +161,11 @@ var D=[
 ["Task 2: Placement prediction (EDA)","Medium",
 ["Do exploratory data analysis on the placement dataset and find how package relates to the other columns.","The data is linear: $\\text{Package} = C + W_1 \\times \\text{CGPA} + W_2 \\times \\text{Extracurriculars} + b_{\\text{branch}}$","Using EDA or any AI algorithm:","1. Find which factor contributed most to a student getting placed","2. Find the possible values of $W_1$ and $W_2$","3. Plot CGPA vs Package. What kind of relationship do you see?","4. Calculate $C$ and $b_{\\text{branch}}$","5. Build a model that predicts whether a student will be placed"],
 ["Submit the code and the calculations in one of these forms:","A Python notebook with the calculations explained in markdown","**OR** a PDF writeup explaining the calculations, with the files","**OR** a GitHub/GitLab repo with code and a README explaining the calculations"],
-"https://pastebin.com/m5GGj9nj"],
+"https://pastebin.com/m5GGj9nj|Placement dataset (Pastebin)"],
 ["Task 3: MNIST classifier","Medium",
 ["Make a handwritten digit classifier pipeline on the MNIST dataset with any AI library (your own autograd is fine too).","You may use libraries to parse the data, such as python-mnist.","Include a way to enter a digit, preferably an intuitive UI."],
 ["A simple classifier with a UI to enter digits","A README explaining your architecture","A link to the GitHub/GitLab repo"],
-"https://www.kaggle.com/datasets/hojjatk/mnist-dataset"],
+"https://www.kaggle.com/datasets/hojjatk/mnist-dataset|MNIST dataset (Kaggle)"],
 ["Task 4: Your own neural network library","Hard",
 ["Using ==only NumPy and Matplotlib== (no PyTorch, TensorFlow or Keras), build a small neural network library from scratch and use it on 3 problems.","**1. Library.** Write your own Layer base class and Sequential container. Every part needs its own forward and backward.","Layers: Dense (Xavier/He init), Dropout. Activations: ReLU, Tanh, Sigmoid, Softmax. Losses: MSE, Binary Cross-Entropy, Categorical Cross-Entropy (numerically stable).","Bonus: optimizers SGD (with momentum) and Adam with L2 weight decay; a fit() with mini-batches; save_weights / load_weights.","**2. Gradient check.** Write a numerical gradient checker and verify every layer and loss (relative error under $10^{-6}$).","**3. Experiments** (use np.random.seed(0)):","Regression: sine wave, 200 points, x from $-\\pi$ to $\\pi$, 80/20 train/test. Train 2000+ epochs, print loss every 100. Plot loss vs epoch and true vs predicted on test. Report test MSE.","Binary classification: noisy two-moons (generate yourself, 500+ points). Plot the decision boundary, report test accuracy.","Multi-class: 3-class spiral with softmax output. Plot decision regions, report test accuracy.","**4. Ablation.** On one dataset compare SGD vs Adam, ReLU vs Tanh, and learning rates too low, good and too high. Plot on the same axes.","**Questions (2 to 3 lines each):**","a. Explain your library design. How does backward flow through Sequential, and what does each layer store during forward?","b. Why is softmax + cross-entropy computed in a stable way, and how does their combined gradient simplify?","c. What happens if the learning rate is too high or too low? Use your ablation plots.","d. Does the sine network still fit for x from $-2\\pi$ to $2\\pi$ if trained only on $-\\pi$ to $\\pi$? Why or why not?"],
 ["A GitHub/GitLab repo with a mynn/ package, a tests/ folder with the gradient checks, and one notebook with code, plots and answers (seed 0)","A README with a usage example (build, fit, predict) in under 15 lines"]]]},
@@ -226,7 +226,7 @@ box.innerHTML=D.map(function(d,i){
  var h='<section id="'+d.id+'"><h2>'+(i+1)+'. '+d.n+'</h2>';
  if(d.note)h+='<div class="note">'+d.note+'</div>';
  d.t.forEach(function(t){
-  h+='<details open><summary>'+t[0]+(t[1]?' <span class="tag '+t[1]+'">'+t[1]+'</span>':'')+'</summary><div class="body"><h4>What to do</h4>'+ul(t[2])+'<h4>What to submit</h4>'+ul(t[3])+(t[4]?'<p><a href="'+t[4]+'" target="_blank" rel="noopener">Open the reference link</a></p>':'')+'</div></details>';
+  h+='<details open><summary>'+t[0]+(t[1]?' <span class="tag '+t[1]+'">'+t[1]+'</span>':'')+'</summary><div class="body"><h4>What to do</h4>'+ul(t[2])+'<h4>What to submit</h4>'+ul(t[3])+(t[4]?'<p><a href="'+t[4].split("|")[0]+'" target="_blank" rel="noopener">'+t[4].split("|")[1]+'</a></p>':'')+'</div></details>';
  });
  if(d.sub)h+='<p class="warn">'+d.sub+'</p>';
  return h+'</section>';
